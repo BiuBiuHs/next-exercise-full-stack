@@ -1,5 +1,5 @@
-import "dotenv/config"; // ✅ 在这里加载 .env 文件
-import { defineConfig, env } from "prisma/config";
+import "dotenv/config"; // load .env file locally
+import { defineConfig } from "prisma/config";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -7,6 +7,8 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: env("DATABASE_URL"), // ✅ 连接 URL 在这里配置
+    // Do not throw when DATABASE_URL is absent (e.g. `prisma generate` during build).
+    // Commands that connect to the database still need a real value at runtime.
+    url: process.env.DATABASE_URL ?? "",
   },
 });
