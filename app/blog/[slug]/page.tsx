@@ -1,4 +1,6 @@
-export function generateStaticParams() {}
+export function generateStaticParams() {
+	return [{ slug: "hello-world" }];
+}
 
 export default function Page() {
 	return <h1>Hello, Blog Post Page!</h1>;
