@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 
 export default function LoginPage() {
 	const router = useRouter();
@@ -14,22 +15,36 @@ export default function LoginPage() {
 		setLoading(true);
 		const form = new FormData(e.currentTarget);
 
-		const res = await fetch("/api/login", {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({
-				username: form.get("username"),
-				password: form.get("password"),
-			}),
+		// const res = await fetch("/api/login", {
+		// 	method: "POST",
+		// 	headers: { "Content-Type": "application/json" },
+		// 	body: JSON.stringify({
+		// 		username: form.get("username"),
+		// 		password: form.get("password"),
+		// 	}),
+		// });
+
+		const result = await signIn("credentials", {
+			username: form.get("username"),
+			password: form.get("password"),
+			redirect: false, // 由我们自己控制跳转
 		});
 
 		setLoading(false);
-		if (!res.ok) {
-			const data = await res.json().catch(() => ({}));
-			setError(data.error ?? "登录失败，请重试");
+		// if (!res.ok) {
+		// 	const data = await res.json().catch(() => ({}));
+		// 	setError(data.error ?? "登录失败，请重试");
+		// 	return;
+		// }
+		// router.push("/blog");
+		// router.refresh();
+		if (result?.error) {
+			// Auth.js 对 Credentials 的失败默认只返回 "CredentialsSignin"，不暴露具体原因
+			setError("用户名或密码错误");
 			return;
 		}
-		router.push("/");
+
+		router.push("/blog");
 		router.refresh();
 	}
 
