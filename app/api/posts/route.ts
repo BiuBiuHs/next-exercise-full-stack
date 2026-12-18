@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/auth-helpers";
+import { parsePostFields, parseSlug } from "@/lib/post-validation";
 
 export async function GET() {
 	try {
@@ -19,5 +21,36 @@ export async function GET() {
 	} catch (error) {
 		console.error("Failed to fetch posts", error);
 		return NextResponse.json({ error: "获取文章失败" }, { status: 500 });
+	}
+}
+
+export async function POST(req: Request) {
+	const { error: authError } = await requireAdmin();
+	if (authError) return authError;
+
+	const body = await req.json().catch(() => null);
+	const fields = parsePostFields(body);
+	if ("error" in fields) {
+		return NextResponse.json({ error: fields.error }, { status: 400 });
+	}
+
+	const slug = parseSlug((body as Record<string, unknown> | null)?.slug);
+	if (typeof slug !== "string") {
+		return NextResponse.json({ error: slug.error }, { status: 400 });
+	}
+
+	try {
+		const exists = await prisma.post.findUnique({ where: { slug } });
+		if (exists) {
+			return NextResponse.json({ error: "该 slug 已存在" }, { status: 409 });
+		}
+
+		const post = await prisma.post.create({
+			data: { slug, ...fields },
+		});
+		return NextResponse.json({ post }, { status: 201 });
+	} catch (error) {
+		console.error("Failed to create post", error);
+		return NextResponse.json({ error: "创建文章失败" }, { status: 500 });
 	}
 }

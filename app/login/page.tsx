@@ -44,7 +44,14 @@ export default function LoginPage() {
 			return;
 		}
 
-		router.push("/blog");
+		const session = await fetch("/api/auth/session")
+			.then((res) => res.json())
+			.catch(() => null);
+		if (session?.user?.role === "ADMIN") {
+			router.push("/admin");
+		} else {
+			router.push("/blog");
+		}
 		router.refresh();
 	}
 

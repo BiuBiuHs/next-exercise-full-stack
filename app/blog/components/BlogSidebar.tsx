@@ -2,11 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { usePosts } from "./PostsProvider";
 
 export default function BlogSidebar() {
 	const pathname = usePathname();
 	const { posts, loading, error } = usePosts();
+	const [isAdmin, setIsAdmin] = useState(false);
+
+	useEffect(() => {
+		let cancelled = false;
+		fetch("/api/auth/session")
+			.then((res) => res.json())
+			.then((session) => {
+				if (!cancelled) {
+					setIsAdmin(session?.user?.role === "ADMIN");
+				}
+			})
+			.catch(() => {});
+		return () => {
+			cancelled = true;
+		};
+	}, [pathname]);
 
 	return (
 		<aside className="w-48 shrink-0 border-r border-zinc-800 bg-zinc-950 p-4 text-zinc-300 md:w-64 md:p-6">
@@ -45,6 +62,14 @@ export default function BlogSidebar() {
 					);
 				})}
 			</nav>
+			{isAdmin && (
+				<Link
+					href="/admin"
+					className="mt-6 block rounded border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white"
+				>
+					管理后台
+				</Link>
+			)}
 		</aside>
 	);
 }
