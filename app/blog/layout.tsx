@@ -1,8 +1,10 @@
+import BlogSidebar from "./components/BlogSidebar";
+
 const BlogLayout = ({ children }: LayoutProps<"/blog">) => {
 	return (
-		<div className="w-full flex">
-			<div className="w-[200px] bg-black">hello</div>
-			<div className="flex-1 bg-amber-300">{children}</div>
+		<div className="flex min-h-screen w-full">
+			<BlogSidebar />
+			<main className="flex-1 bg-zinc-50 p-4 md:p-8">{children}</main>
 		</div>
 	);
 };

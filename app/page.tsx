@@ -1,9 +1,46 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="flex flex-1 w-full flex-col items-center bg-zinc-50 font-sans dark:bg-black">
+      <header className="w-full border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-black">
+        <nav className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between px-6">
+          <Link
+            href="/"
+            className="text-base font-semibold tracking-tight text-black dark:text-zinc-50"
+          >
+            Next Blog
+          </Link>
+          <div className="flex items-center gap-6 text-sm">
+            <Link
+              href="/"
+              className="text-zinc-700 transition-colors hover:text-black dark:text-zinc-300 dark:hover:text-white"
+            >
+              首页
+            </Link>
+            <Link
+              href="/blog"
+              className="text-zinc-700 transition-colors hover:text-black dark:text-zinc-300 dark:hover:text-white"
+            >
+              博客
+            </Link>
+            <Link
+              href="/login"
+              className="text-zinc-700 transition-colors hover:text-black dark:text-zinc-300 dark:hover:text-white"
+            >
+              登录
+            </Link>
+            <Link
+              href="/register"
+              className="rounded-full bg-black px-4 py-1.5 text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-black dark:hover:bg-zinc-300"
+            >
+              注册
+            </Link>
+          </div>
+        </nav>
+      </header>
+      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-24 px-16 bg-white dark:bg-black sm:items-start">
         <Image
           className="dark:invert h-5 w-[100px]"
           src="/next.svg"

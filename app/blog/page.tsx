@@ -1,5 +1,5 @@
-// Dummy imports
+import BlogContent from "./components/BlogContent";
 
-export default async function Page() {
-	return <ul>post your blog</ul>;
+export default function Page() {
+	return <BlogContent />;
 }
