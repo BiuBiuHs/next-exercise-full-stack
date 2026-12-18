@@ -3,23 +3,33 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { signOut } from "next-auth/react";
 import { usePosts } from "./PostsProvider";
+
+type SessionUser = {
+	name?: string | null;
+	role?: string;
+};
 
 export default function BlogSidebar() {
 	const pathname = usePathname();
 	const { posts, loading, error } = usePosts();
-	const [isAdmin, setIsAdmin] = useState(false);
+	const [user, setUser] = useState<SessionUser | null>(null);
+	const [sessionLoaded, setSessionLoaded] = useState(false);
 
 	useEffect(() => {
 		let cancelled = false;
 		fetch("/api/auth/session")
-			.then((res) => res.json())
+			.then((res) => (res.ok ? res.json() : null))
 			.then((session) => {
-				if (!cancelled) {
-					setIsAdmin(session?.user?.role === "ADMIN");
-				}
+				if (!cancelled) setUser(session?.user ?? null);
 			})
-			.catch(() => {});
+			.catch(() => {
+				if (!cancelled) setUser(null);
+			})
+			.finally(() => {
+				if (!cancelled) setSessionLoaded(true);
+			});
 		return () => {
 			cancelled = true;
 		};
@@ -62,12 +72,32 @@ export default function BlogSidebar() {
 					);
 				})}
 			</nav>
-			{isAdmin && (
+			{sessionLoaded && user && (
+				<div className="mt-6 space-y-2 border-t border-zinc-800 pt-4">
+					<p className="px-3 text-sm text-zinc-400">{user.name}</p>
+					{user.role === "ADMIN" && (
+						<Link
+							href="/admin"
+							className="block rounded border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white"
+						>
+							管理后台
+						</Link>
+					)}
+					<button
+						type="button"
+						onClick={() => signOut({ callbackUrl: "/" })}
+						className="block w-full rounded px-3 py-2 text-left text-sm text-zinc-400 hover:bg-zinc-900 hover:text-white"
+					>
+						退出登录
+					</button>
+				</div>
+			)}
+			{sessionLoaded && !user && (
 				<Link
-					href="/admin"
+					href="/login"
 					className="mt-6 block rounded border border-zinc-700 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white"
 				>
-					管理后台
+					登录
 				</Link>
 			)}
 		</aside>

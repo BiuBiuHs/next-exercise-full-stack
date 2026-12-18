@@ -2,10 +2,11 @@ import { NextResponse } from 'next/server';
 import { compare } from 'bcryptjs';
 import { SignJWT } from 'jose';
 import { prisma } from '@/lib/prisma';
+import { withApiLogging } from '@/lib/api-logger';
 
 const secret = new TextEncoder().encode(process.env.AUTH_SECRET!);
 
-export async function POST(req: Request) {
+export const POST = withApiLogging(async (req) => {
   const body = await req.json().catch(() => null);
   const username = typeof body?.username === 'string' ? body.username.trim() : '';
   const password = typeof body?.password === 'string' ? body.password : '';
@@ -35,4 +36,4 @@ export async function POST(req: Request) {
     maxAge: 60 * 60 * 24 * 7,
   });
   return res;
-}
+});

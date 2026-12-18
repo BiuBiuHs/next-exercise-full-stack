@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import UserNav from "./components/UserNav";
 
 export default function Home() {
   return (
@@ -25,18 +26,7 @@ export default function Home() {
             >
               博客
             </Link>
-            <Link
-              href="/login"
-              className="text-zinc-700 transition-colors hover:text-black dark:text-zinc-300 dark:hover:text-white"
-            >
-              登录
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-full bg-black px-4 py-1.5 text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-black dark:hover:bg-zinc-300"
-            >
-              注册
-            </Link>
+            <UserNav />
           </div>
         </nav>
       </header>

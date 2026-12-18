@@ -53,6 +53,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 		authorized({ auth, request }) {
 			const isLoggedIn = !!auth?.user;
 			const { pathname } = request.nextUrl;
+			if (isLoggedIn && (pathname === "/login" || pathname === "/register")) {
+				const target = auth?.user?.role === "ADMIN" ? "/admin" : "/blog";
+				return NextResponse.redirect(new URL(target, request.url));
+			}
 			if (pathname === "/admin" || pathname.startsWith("/admin/")) {
 				if (!isLoggedIn) return false;
 				if (auth?.user?.role !== "ADMIN") {

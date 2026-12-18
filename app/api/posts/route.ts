@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth-helpers";
 import { parsePostFields, parseSlug } from "@/lib/post-validation";
+import { withApiLogging } from "@/lib/api-logger";
 
-export async function GET() {
+export const GET = withApiLogging(async () => {
 	try {
 		const posts = await prisma.post.findMany({
 			orderBy: { publishedAt: "desc" },
@@ -22,9 +23,9 @@ export async function GET() {
 		console.error("Failed to fetch posts", error);
 		return NextResponse.json({ error: "获取文章失败" }, { status: 500 });
 	}
-}
+});
 
-export async function POST(req: Request) {
+export const POST = withApiLogging(async (req) => {
 	const { error: authError } = await requireAdmin();
 	if (authError) return authError;
 
@@ -53,4 +54,4 @@ export async function POST(req: Request) {
 		console.error("Failed to create post", error);
 		return NextResponse.json({ error: "创建文章失败" }, { status: 500 });
 	}
-}
+});
