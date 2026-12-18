@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { posts } from "@/lib/posts";
+import { usePosts } from "./PostsProvider";
 
 export default function BlogSidebar() {
 	const pathname = usePathname();
+	const { posts, loading, error } = usePosts();
 
 	return (
-		<aside className="w-48 shrink-0 border-r md:w-64 border-zinc-800 bg-zinc-950 p-4 text-zinc-300 md:p-6">
+		<aside className="w-48 shrink-0 border-r border-zinc-800 bg-zinc-950 p-4 text-zinc-300 md:w-64 md:p-6">
 			<Link href="/" className="text-sm text-zinc-500 hover:text-zinc-300">
 				← 返回首页
 			</Link>
@@ -24,6 +25,8 @@ export default function BlogSidebar() {
 				>
 					全部文章
 				</Link>
+				{loading && <p className="px-3 py-2 text-sm text-zinc-500">加载中…</p>}
+				{error && <p className="px-3 py-2 text-sm text-red-400">{error}</p>}
 				{posts.map((post) => {
 					const active = pathname === `/blog/${post.slug}`;
 					return (
