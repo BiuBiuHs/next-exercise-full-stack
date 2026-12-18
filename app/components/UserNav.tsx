@@ -71,7 +71,7 @@ export default function UserNav() {
 			)}
 			<button
 				type="button"
-				onClick={() => signOut({ callbackUrl: "/" })}
+				onClick={() => signOut({ callbackUrl: "/login" })}
 				className={linkClass}
 			>
 				退出登录

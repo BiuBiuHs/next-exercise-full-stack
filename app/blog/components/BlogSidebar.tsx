@@ -85,7 +85,7 @@ export default function BlogSidebar() {
 					)}
 					<button
 						type="button"
-						onClick={() => signOut({ callbackUrl: "/" })}
+						onClick={() => signOut({ callbackUrl: "/login" })}
 						className="block w-full rounded px-3 py-2 text-left text-sm text-zinc-400 hover:bg-zinc-900 hover:text-white"
 					>
 						退出登录

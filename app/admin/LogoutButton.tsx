@@ -6,7 +6,7 @@ export default function LogoutButton() {
 	return (
 		<button
 			type="button"
-			onClick={() => signOut({ callbackUrl: "/" })}
+			onClick={() => signOut({ callbackUrl: "/login" })}
 			className="hover:text-black"
 		>
 			退出登录
