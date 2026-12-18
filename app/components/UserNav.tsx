@@ -10,7 +10,7 @@ type SessionUser = {
 };
 
 const linkClass =
-	"text-zinc-700 transition-colors hover:text-black dark:text-zinc-300 dark:hover:text-white";
+	"text-zinc-700 transition-colors hover:text-black";
 
 export default function UserNav() {
 	const [user, setUser] = useState<SessionUser | null>(null);
@@ -40,7 +40,7 @@ export default function UserNav() {
 		return (
 			<span
 				aria-hidden="true"
-				className="inline-block h-5 w-16 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800"
+				className="inline-block h-5 w-16 animate-pulse rounded bg-zinc-200"
 			/>
 		);
 	}
@@ -53,7 +53,7 @@ export default function UserNav() {
 				</Link>
 				<Link
 					href="/register"
-					className="rounded-full bg-black px-4 py-1.5 text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-black dark:hover:bg-zinc-300"
+					className="rounded-full bg-black px-4 py-1.5 text-white transition-colors hover:bg-zinc-700"
 				>
 					注册
 				</Link>
@@ -63,7 +63,7 @@ export default function UserNav() {
 
 	return (
 		<>
-			<span className="text-zinc-700 dark:text-zinc-300">{user.name}</span>
+			<span className="text-zinc-700">{user.name}</span>
 			{user.role === "ADMIN" && (
 				<Link href="/admin" className={linkClass}>
 					管理后台
