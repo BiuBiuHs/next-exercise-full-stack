@@ -31,12 +31,21 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 		}),
 	],
 	session: { strategy: "jwt" },
+	pages: {
+		signIn: "/login",
+	},
 	callbacks: {
 		authorized({ auth, request }) {
-			const isLoggedIn = !!auth?.user
-			const isPublicPage = request.nextUrl.pathname === "/" || request.nextUrl.pathname === "/blog" || request.nextUrl.pathname.startsWith("/login")
-			if (isPublicPage) return true
-			return isLoggedIn
+			const isLoggedIn = !!auth?.user;
+			const { pathname } = request.nextUrl;
+			const isPublicPage =
+				pathname === "/" ||
+				pathname === "/login" ||
+				pathname === "/register" ||
+				pathname === "/blog" ||
+				pathname.startsWith("/blog/");
+			if (isPublicPage) return true;
+			return isLoggedIn;
 		},
-	}
+	},
 });
